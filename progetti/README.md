@@ -1,21 +1,21 @@
-## Progetti
+## Projects
 
-Raccolta di analisi dati svolte nell'ambito di corsi ed esperienze del percorso di studi. Per ciascun progetto sono inclusi il codice sorgente e il report finale in formato PDF, redatto in LaTeX.
+Data analysis carried out for courses and other activities during my studies. Each project includes the source code and the final report as a PDF, written in LaTeX.
 
-### Analisi della rete di trasporto torinese
+### Analysis of Turin's public transport network
 
-Corso: Crisi Climatica e Bias Cognitivi (Grandi Sfide - Clima, PoliTO).
+Course: Crisi Climatica e Bias Cognitivi (Climate Crisis and Cognitive Biases, "Grandi Sfide - Clima" programme, Politecnico di Torino).
 
-Analisi in MATLAB della rete di trasporto pubblico di Torino. Il lavoro è stato insignito del Premio "Innovazione" del corso.
+MATLAB analysis of the public transport network of Turin. This was a group project (Group 9 - Transport), and it received the course's "Innovation" award.
 
-Il report è redatto in formato paper (template IEEE), coerentemente con lo stile di una pubblicazione scientifica.
+The report is written as a paper (IEEE template), in the style of a scientific publication, and is available in English (`paper_latex/inglese/`) and Italian (`paper_latex/italiano/`).
 
-*Nota: il codice riportato non è la totalità di quello effettivamente utilizzato nell'analisi, ma una selezione dei file più significativi e realizzati autonomamente.*
+*Note: the code included here is not all the code used in the analysis, but a selection of the most significant files, which I wrote myself.*
 
-### Analisi di campioni di semiconduttore
+### Analysis of semiconductor samples
 
-Corso: Dispositivi Elettronici.
+Course: Dispositivi Elettronici (Electronic Devices).
 
-Analisi ed elaborazione in MATLAB dei dati ottenuti da simulazioni di campioni di semiconduttore realizzate con il software PADRE. Il codice di simulazione (PADRE) non è incluso in quanto non di produzione propria; è riportata unicamente l'analisi e la visualizzazione dei risultati.
+MATLAB analysis and processing of data from simulations of semiconductor samples carried out with the PADRE software. The PADRE simulation code is not included, since I did not write it; only the analysis and visualisation of the results are provided. The reports are written in Italian.
 
-*Nota: L'Analisi di campioni di semiconduttore si scompone in due differenti esperienze, l'Assignment 1 e l'Assignment 2.*
+*Note: the semiconductor analysis consists of two separate assignments, Assignment 1 and Assignment 2.*
