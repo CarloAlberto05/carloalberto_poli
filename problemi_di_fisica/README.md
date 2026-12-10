@@ -1,14 +1,14 @@
-## Problemi di Fisica
+## Physics Problems
 
-Raccolta di problemi di fisica di livello olimpico, redatti come materiale di allenamento per le gare a squadre (GaS) delle Olimpiadi di Fisica (OliFis) e proposti agli studenti del Liceo Scientifico "Galileo Ferraris" di Torino.
+A collection of olympiad-level physics problems, written as training material for the team competitions (Gare a Squadre, GaS) of the Italian Physics Olympiad (OliFis) and given to students of the Liceo Scientifico "Galileo Ferraris" in Turin. The problems (`problemi/`) and their full solutions (`soluzioni/`) are written in Italian.
 
-**Argomenti trattati**, in linea con il programma tipico delle OliFis:
-- Meccanica
-- Termodinamica
-- Elettromagnetismo
-- Fisica moderna
-- Stime di Fermi
+**Topics covered**, in line with the typical OliFis syllabus:
+- Mechanics
+- Thermodynamics
+- Electromagnetism
+- Modern physics
+- Fermi estimates
 
-La dicitura *"Coppa Ferraris"*, presente in testa a ogni problema, indica il nome dato agli allenamenti interni di fisica a squadre del liceo.
+The heading *"Coppa Ferraris"* at the top of each problem is the name of the school's internal team training sessions.
 
-*Grazie a Francesco Enrico Clames e Carlo Intini per aver messo occasionalmente becco nella stesura.*
+*Thanks to Francesco Enrico Clames and Carlo Intini for their occasional contributions to the writing.*

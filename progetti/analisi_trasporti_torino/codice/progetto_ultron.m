@@ -2,34 +2,34 @@ clc
 clear
 close all
 
-% Importo matrice di adiacenza
+% Load the adjacency matrix
 data = load('output/adjacency.mat');
 
 A = data.A;
 deg = data.degree;
 nomi = data.stop_names;
 
-% Parametri matrice di adiacenza
+% Adjacency matrix dimensions
 size_A = size(A);
 rows = size_A(1);
 cols = size_A(2);
 
 k = 200;
 
-%Decomposizione ai valori singolari
+% Singular value decomposition
 [U,S,V] = svds(A,k);
 
-%Plot valori singolari
+% Plot of the singular values
 figure
 plot(diag(S), '-', LineWidth = 1.5)
-xlabel('Componente'); ylabel('Valore singolare');
-title('Plot autovalori M – rete GTT Torino');
+xlabel('Component'); ylabel('Singular value');
+title('Singular values of M – GTT Turin network');
 ylim([0 2000])
 xlim([0 k+2])
 grid on
 
 [deg_sorted, idx] = sort(deg, 'descend');
-fprintf('Top 10 hub per grado:\n');
+fprintf('Top 10 hubs by degree:\n');
 for k = 1:10
    fprintf('  %d. %s (%.0f)\n', k, nomi{idx(k)}, deg_sorted(k));
 end
@@ -37,10 +37,10 @@ end
 exportgraphics(gcf, 'valori_singolari.pdf', 'ContentType', 'vector')
 
 
-%% 1. CONNETTIVITÀ PONDERATA
+%% 1. WEIGHTED CONNECTIVITY
 U = double(full(sum(A,2)));          
 
-%% 2. ENTROPIA NORMALIZZATA
+%% 2. NORMALISED ENTROPY
 H = zeros(rows,1);
 for i = 1:rows
     neighbors = find(A(i,:));
@@ -53,19 +53,19 @@ for i = 1:rows
 end
 H = double(H);                      
 
-%% 3. NORMALIZZAZIONE
+%% 3. NORMALISATION
 U_norm = (U - min(U)) / (max(U) - min(U));
-H_norm = (H - min(H)) / (max(H) - min(H) + 1e-12);  % ← evita /0
+H_norm = (H - min(H)) / (max(H) - min(H) + 1e-12);  % avoids division by zero
 
-%% 4. INDICE
+%% 4. INDEX
 CC = sqrt(U_norm .* H_norm);
 
-%% 5. RANKING FERMATE 
+%% 5. STOP RANKING 
 [CC_sorted, idx] = sort(CC,'descend');
 
 fprintf('\n');
 fprintf('============================================\n');
-fprintf('TOP FERMATE AD ALTA COMPLESSITÀ COGNITIVA\n');
+fprintf('TOP STOPS BY COGNITIVE COMPLEXITY\n');
 fprintf('============================================\n\n');
 
 topN = 15;
@@ -85,15 +85,15 @@ figure
 
 scatter(log(U+1), H, 20, CC, 'filled')
 
-xlabel('log(Connettività ponderata + 1)')
-ylabel('Entropia normalizzata')
+xlabel('log(Weighted connectivity + 1)')
+ylabel('Normalised entropy')
 
-title('Complessità cognitiva fermate GTT Torino')
+title('Cognitive complexity of GTT Turin stops')
 
 grid on
 colorbar
 
-%% 7. EVIDENZIA TOP FERMATE
+%% 7. HIGHLIGHT TOP STOPS
 hold on
 
 topLabel = 10;
@@ -111,24 +111,24 @@ for i = 1:topLabel
 
 end
 
-%% 8. ISTOGRAMMA COMPLESSITA'
+%% 8. COMPLEXITY HISTOGRAM
 figure
 
 histogram(CC,40)
 
-xlabel('Indice complessità cognitiva')
-ylabel('Numero fermate')
+xlabel('Cognitive complexity index')
+ylabel('Number of stops')
 
-title('Distribuzione complessità cognitiva')
+title('Distribution of cognitive complexity')
 
 grid on
 
-%% 9. TOP FERMATE PER ENTROPIA
+%% 9. TOP STOPS BY ENTROPY
 [H_sorted, idxH] = sort(H,'descend');
 
 fprintf('\n');
 fprintf('============================================\n');
-fprintf('TOP FERMATE PER ENTROPIA\n');
+fprintf('TOP STOPS BY ENTROPY\n');
 fprintf('============================================\n\n');
 
 for i = 1:10
@@ -141,12 +141,12 @@ for i = 1:10
 
 end
 
-%% 10. TOP FERMATE PER CONNETTIVITA'
+%% 10. TOP STOPS BY CONNECTIVITY
 [U_sorted, idxU] = sort(U,'descend');
 
 fprintf('\n');
 fprintf('============================================\n');
-fprintf('TOP FERMATE PER CONNETTIVITÀ\n');
+fprintf('TOP STOPS BY CONNECTIVITY\n');
 fprintf('============================================\n\n');
 
 for i = 1:10

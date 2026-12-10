@@ -1,4 +1,4 @@
-%% Domanda 1 (diagramma a bande) es1
+%% Question 1 (band diagram) ex1
 clc
 clear
 close all
@@ -9,7 +9,7 @@ EFp = importfile_equilibrium('pQuasiFermiLevel-2');
 EFn = importfile_equilibrium('nQuasiFermiLevel-2');
 Ev = importfile_equilibrium('ValenceBandPotential-2.txt');
 
-%Distanza bande
+% Band spacing
 
 Ec_EF = abs(mean(Ec(:,2)-EFp(:,2)));
 EF_EFi = abs(mean(EFn(:,2)+Phi(:,2)));
@@ -34,7 +34,7 @@ set(gca, 'Fontname', 'Times New Roman')
 set(gca, 'Fontsize', 15)
 exportgraphics(gcf, 'diagramma_a_bande.pdf', 'ContentType', 'vector');
 
-%Dati utili
+% Useful data
 kB = 1.38064880e-23;       
 q = 1.602176634e-19; 
 kB_eV = kB/q;
@@ -56,7 +56,7 @@ EFi_Ev_th = kB_eV*T*log(N_v/p_0_th)-EF_EFi_th;
 eps_3 = 100*abs(EFi_Ev_th - EFi_Ev)/EFi_Ev_th;
 
 
-%% Domanda 2 (concentrazione di portatori) es1
+%% Question 2 (carrier concentration) ex1
 clc
 clear
 close all
@@ -76,14 +76,14 @@ set(gca,'Yscale','log')
 set(gca, 'Fontname', 'Times New Roman')
 set(gca, 'Fontsize', 15)
 
-% Nel codice MATLAB:
+% Legend with the computed values:
 legend({'$n_0  = 1.08 \times 10^{17} \,\mathrm{cm}^{-3}$', '$p_0 = 4.12 \times 10^{2} \,\mathrm{cm}^{-3}$'}, 'Interpreter', 'latex', 'location','best')
 
 exportgraphics(gcf, 'concentrazione_portatori.pdf', 'ContentType', 'vector');
 
-%Errori relativi percentuali
+% Percentage relative errors
 
-%Dati utili
+% Useful data
 kB = 1.38064880e-23;       
 q = 1.602176634e-19; 
 kB_eV = kB/q;
@@ -102,7 +102,7 @@ num_n = max(n_0(:,2) - n_0_th);
 eps_n = 100*abs(num_n)/n_0_th;
 
 
-%% Domanda 3 (Campo elettrico con V_bias) es1
+%% Question 3 (electric field with V_bias) ex1
 clc
 clear
 close all
@@ -118,7 +118,7 @@ Electric_Field_th = V_bias/L_x;
 
 eps_E = abs(Electric_Field-Electric_Field_th)/Electric_Field_th;
 
-%% Domanda 4 (caratteristica corrente-tensione) es1
+%% Question 4 (current-voltage characteristic) ex1
 clc
 clear
 close all
@@ -147,7 +147,7 @@ R_th = (260e-4)/((1e-1)*(200e-4)*cond);
 
 eps_R = abs(R-R_th)/R_th;
 
-%% Domanda 1 (Portatori in eccesso) es2
+%% Question 1 (excess carriers) ex2
 clc
 clear
 close all
@@ -175,7 +175,7 @@ set(gca, 'Fontsize', 15)
 set(gca, 'Fontname', 'Times New Roman')
 exportgraphics(gcf, 'confronto_eccessi.pdf', 'ContentType', 'vector');
 
-%% Domanda 1bis (confronto con la teoria) es2
+%% Question 1bis (comparison with theory) ex2
 clc
 clear
 close all
@@ -211,7 +211,7 @@ set(gca, 'Fontsize', 15)
 set(gca, 'Fontname', 'Times New Roman')
 exportgraphics(gcf, 'confronto_eccessi_teoria.pdf', 'ContentType', 'vector');
 
-%% Domanda 2a (corto) es2
+%% Question 2a (short) ex2
 clc
 clear
 close all
@@ -238,7 +238,7 @@ set(gca, 'Fontsize', 15)
 set(gca, 'Fontname', 'Times New Roman')
 exportgraphics(gcf, 'confronto_eccessi_corto.pdf', 'ContentType', 'vector');
 
-%% Domanda 2b (medio) es2
+%% Question 2b (medium) ex2
 clc
 clear
 close all
@@ -265,7 +265,7 @@ set(gca, 'Fontsize', 15)
 set(gca, 'Fontname', 'Times New Roman')
 exportgraphics(gcf, 'confronto_eccessi_medio.pdf', 'ContentType', 'vector');
 
-%% Domanda 2b (lungo) es2
+%% Question 2b (long) ex2
 clc
 clear
 close all
