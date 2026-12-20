@@ -1,0 +1,457 @@
+% =====================================================================
+% Coherent Amplification for Sub-SQL Rare-Event Searches -- Carlo Alberto Riva, Nov 2026
+% Research proposal for an MSc thesis (max 500 words, references excluded).
+% =====================================================================
+% !TEX program = pdflatex
+
+\documentclass[
+    11pt,
+    numbers=noenddot,
+    captions=tableheading
+]{scrartcl}
+
+% --- 1. LINGUA E FONT ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[stretch=10, shrink=10]{microtype}
+
+% --- 2. MATEMATICA E FISICA ---
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+% Libertinus (testo e matematica): DOPO amsmath/amssymb/bm
+\usepackage{libertinus-type1}
+\usepackage{libertinust1math}
+\usepackage{bm}
+
+\usepackage{physics}
+\usepackage{siunitx}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+\usepackage{dsfont}
+\usepackage{pifont}
+
+
+\numberwithin{equation}{section}
+
+% --- 3. LAYOUT ---
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    top=20mm,
+    bottom=20mm,
+    left=15mm,
+    right=15mm,
+    headsep=10mm,
+    footskip=8mm
+}
+
+\setlength{\footnotesep}{4pt}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+% --- 4. COLORI ---
+\usepackage[table]{xcolor}
+\definecolor{formalblue}{RGB}{0, 51, 102}
+\definecolor{formalbackground}{gray}{0.95}
+\definecolor{physicsblue}{RGB}{24, 76, 120}
+\definecolor{physicsbrown}{RGB}{124, 76, 12}
+\definecolor{physicsgray}{RGB}{245, 247, 250}
+\definecolor{solutiongray}{RGB}{100, 110, 120}
+\definecolor{keygold}{RGB}{153, 102, 0}
+\definecolor{keybackground}{RGB}{253, 251, 245}
+\definecolor{mathpurple}{RGB}{88, 44, 122}
+\definecolor{mathbackground}{RGB}{248, 246, 251}
+
+
+
+% --- 5. TEOREMI ---
+\usepackage{thmtools}
+\declaretheoremstyle[
+    headfont=\sffamily\bfseries,
+    notefont=\sffamily\bfseries\upshape,
+    bodyfont=\itshape,
+    headpunct={.},
+    postheadspace=0.5em,
+    spaceabove=12pt,
+    spacebelow=12pt
+]{stileteorema}
+
+\declaretheorem[style=stileteorema, name=Theorem,    parent=section]{teorema}
+\declaretheorem[style=stileteorema, name=Definition, parent=section]{definizione}
+\declaretheorem[style=stileteorema, name=Property,   parent=section]{proprieta}
+\declaretheorem[style=stileteorema, name=Lemma,      parent=section]{lemma}
+
+% Dimostrazione (\qedhere funziona)
+\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
+\renewcommand{\proofname}{\textbf{\sffamily Proof}}
+
+% Scorciatoie
+\newcommand{\m}[1]{\mathcal{#1}}
+\newcommand{\h}[1]{\hat{\mathcal{#1}}}
+\newcommand{\hd}[1]{\hat{\mathcal{#1}}^\dagger}
+\newcommand{\hatd}[1]{\hat{{#1}}^\dagger}
+\newcommand{\avg}[1]{\left\langle #1 \right\rangle}
+\newcommand{\hb}[1]{\hat{\bm{#1}}}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\ddV}{\dd^3{\bm{r}}}
+
+\newcommand{\giustifica}[2][=]{\overset{\text{\scriptsize (#2)}}{#1}}
+\newcommand{\dalembertian}{\mathord{\Box}}
+
+% --- 6. GRAFICA E TABELLE ---
+\usepackage{graphicx}
+\usepackage{tikz}
+\newcommand{\xmark}{\tikz[baseline=-0.5ex]{\draw[line width=0.8pt] (0,0) -- (0.2,0.2) (-0.0,0.2) -- (0.2,0);}}
+\usepackage{pgfplots}
+\usepackage{tikz-3dplot}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{adjustbox}
+
+\usetikzlibrary{circuits.ee.IEC, arrows.meta, calc, positioning, 3d,
+                decorations.markings, angles, quotes,
+                decorations.pathmorphing, svg.path}
+\pgfplotsset{compat=1.18}
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    format=hang,
+    labelsep=colon
+}
+
+% --- 7. KOMA-SCRIPT STILI ---
+\setkomafont{subsection}{\large\bfseries}
+\setkomafont{pageheadfoot}{\normalfont\small\sffamily\color{gray}}
+\setkomafont{pagenumber}{\normalfont\bfseries\sffamily\color{black}}
+
+\usepackage[automark, headsepline, footsepline]{scrlayer-scrpage}
+\KOMAoptions{headsepline=0.4pt, footsepline=0.4pt}
+
+\clearpairofpagestyles
+\lehead{\leftmark}
+\rohead{\rightmark}
+\lefoot*{\pagemark}
+\rofoot*{\pagemark}
+
+% --- 8. BOX PERSONALIZZATI ---
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{approfondimento}[2][]{
+    enhanced, breakable,
+    colback=formalbackground, colframe=formalblue, boxrule=2pt,
+    coltitle=formalblue,
+    fonttitle=\bfseries\sffamily\large,
+    title={Approfondimento. #2},
+    arc=2.5mm, detach title,
+    before upper={\tcbtitle\par\vspace{0.3em}},
+    left=1em, right=1em, top=1em, bottom=1em,
+    parbox=false,
+    overlay unbroken and last={
+        \node[anchor=south east, outer sep=2pt, color=formalblue!40]
+            at (frame.south east) {\tiny$\blacksquare$};
+    },
+    #1
+}
+
+\newtcolorbox{concettochiave}[2][]{
+    enhanced, breakable,
+    colback=keybackground, colframe=keygold, boxrule=2pt,
+    coltitle=keygold,
+    fonttitle=\bfseries\sffamily\large,
+    title={Concetto chiave. #2},
+    arc=2.5mm, detach title,
+    before upper={\tcbtitle\par\vspace{0.4em}},
+    left=1em, right=1em, top=0.8em, bottom=0.8em,
+    parbox=false,
+    overlay unbroken and last={
+        \node[anchor=south east, outer sep=2pt, color=keygold!40]
+            at (frame.south east) {\tiny$\blacksquare$};
+    },
+    #1
+}
+
+\newtcolorbox{pillola}[2][]{
+    enhanced, breakable,
+    colback=mathbackground, colframe=mathpurple, boxrule=2pt,
+    coltitle=mathpurple,
+        fonttitle=\bfseries\sffamily\large,
+    title={Pillole di matematica. #2},
+    arc=2.5mm, detach title,
+    before upper={\tcbtitle\par\vspace{0.3em}},
+    left=1em, right=1em, top=1em, bottom=1em,
+    parbox=false,
+    overlay unbroken and last={
+        \node[anchor=south east, outer sep=2pt, color=mathpurple!40]
+            at (frame.south east) {\tiny$\blacksquare$};
+    },
+    #1
+}
+
+\definecolor{osservazioneback}{RGB}{232, 248, 240}   % menta chiaro
+\definecolor{osservazionebordo}{RGB}{46, 125, 90}    % verde smeraldo scuro
+
+\newtcolorbox{osservazione}[2][]{
+    enhanced, breakable,
+    colback=osservazioneback, colframe=osservazionebordo, boxrule=2pt,
+    coltitle=osservazionebordo,
+        fonttitle=\bfseries\sffamily\large,
+    title={Nota bene. #2},
+    arc=2.5mm, detach title,
+    before upper={\tcbtitle\par\vspace{0.3em}},
+    left=1em, right=1em, top=1em, bottom=1em,
+    parbox=false,
+    overlay unbroken and last={
+        \node[anchor=south east, outer sep=2pt, color=osservazionebordo!40]
+            at (frame.south east) {\tiny$\blacksquare$};
+    },
+    #1
+}
+
+% --- 9. PROBLEMI E SOLUZIONI ---
+\usepackage{comment}
+
+% Switch: commenta \soluzionitrue per la versione studenti
+\newif\ifsoluzioni
+\soluzionitrue
+
+% Difficoltà da 0.5 a 3, a passi di 0.5 (es. 2.5)
+\newcommand{\stellina}[1]{\makebox[0.65em][c]{\footnotesize#1}}
+
+% Mezza stella: contorno + metà sinistra piena ritagliata
+\newcommand{\stellamezza}{%
+    \sbox0{\ding{72}}%
+    \makebox[\wd0][l]{%
+        \rlap{\ding{73}}%
+        \adjustbox{clip, trim=0 0 {.5\width} 0}{\ding{72}}%
+    }%
+}
+
+% \stellan{difficoltà}{n}: piena se d>=n, mezza se d>=n-0.5, altrimenti vuota
+\newcommand{\stellan}[2]{%
+    \ifdim #1pt<\dimexpr#2pt-0.5pt\relax
+        \stellina{\ding{73}}%
+    \else
+        \ifdim #1pt<#2pt
+            \stellina{\stellamezza}%
+        \else
+            \stellina{\ding{72}}%
+        \fi
+    \fi
+}
+
+\newcommand{\difficolta}[1]{\stellan{#1}{1}\stellan{#1}{2}\stellan{#1}{3}}
+
+\newcounter{probcount}[section]
+\renewcommand{\theprobcount}{\thesection.\arabic{probcount}}
+
+% Uso: \begin{problemabox}[difficoltà]{Titolo} ... \end{problemabox}
+% (difficoltà opzionale, default 2)
+% Versione sobria per la stampa: sfondo bianco, filetto sottile,
+% titolo su una riga con le stelline allineate a destra.
+\newtcolorbox{problema}[2][2]{
+    enhanced, breakable,
+    colback=white, colframe=physicsblue,
+    colbacktitle=white, coltitle=physicsblue,
+    fonttitle=\bfseries\sffamily,
+    boxrule=0.5pt, titlerule=0.4pt,
+    toptitle=1mm, bottomtitle=1mm,
+    sharp corners,
+    code={\refstepcounter{probcount}},
+    title={Problema \theprobcount \quad #2 \hfill \difficolta{#1}},
+    top=2mm, bottom=2mm, left=3mm, right=3mm,
+    before skip=15pt, after skip=10pt
+}
+
+% Soluzione: ambiente normale (non \NewEnviron) per non rompere SyncTeX
+\ifsoluzioni
+  \newenvironment{soluzione}{%
+      \par\vspace{5mm}\noindent
+      \begin{tcolorbox}[
+          enhanced, breakable, frame hidden, colback=white,
+          borderline west={2pt}{0pt}{solutiongray}, sharp corners,
+          left=4mm, right=0mm, top=0mm, bottom=0mm,
+          before skip=0pt, after skip=15pt
+      ]
+      {\small\sffamily\bfseries\color{physicsbrown}SOLUZIONE:}\par\nopagebreak\vspace{2mm}
+  }{%
+      \end{tcolorbox}\par
+  }
+\else
+  \excludecomment{soluzione}
+\fi
+
+% Risultato finale in evidenza
+\newcommand{\risultato}[1]{%
+    \begin{center}
+    \tcbox[colback=white, colframe=physicsblue, boxrule=0.8pt, sharp corners,
+           left=3mm, right=3mm, top=1mm, bottom=1mm]{$\displaystyle #1$}
+    \end{center}
+}
+
+% --- 10. NAVIGAZIONE ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=formalblue,
+    pdftitle={Coherent Amplification for Sub-SQL Rare-Event Searches},
+    pdfauthor={Carlo Alberto Riva}
+}
+\definecolor{ink}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{C0392B}
+\definecolor{soft}{HTML}{EEF2F7}
+\definecolor{grey}{HTML}{6B7280}
+
+% Section headings (KOMA-Script; titlesec is not used with KOMA classes)
+\setkomafont{section}{\normalfont\color{ink}\large\scshape}
+\renewcommand*{\sectionformat}{\thesection\quad}
+\RedeclareSectionCommand[indent=0pt, beforeskip=1.6ex, afterskip=0.6ex]{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55ex}
+\captionsetup{font=small,labelfont={bf,color=ink},skip=3pt}
+\setlist{nosep,leftmargin=*}
+\pagestyle{empty}
+
+\newcommand{\goal}[2]{\textcolor{ink}{\textbf{#1}}\enspace\textit{#2}\enspace}
+
+\begin{document}
+
+% ---------------------------------------------------------------- title block
+{\color{grey}\small Master's thesis pre-proposal, MSc Quantum Engineering \hfill Carlo Alberto Riva}\\[-4pt]
+{\color{ink}\rule{\linewidth}{0.8pt}}\\[2pt]
+{\color{ink}\LARGE Coherent Amplification for Sub-SQL Rare-Event Searches}
+\vspace{0.8ex}
+
+\begin{tcolorbox}[colback=soft,colframe=soft,boxrule=0pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,borderline west={2.5pt}{0pt}{ink}]
+\textbf{Research question.}
+\emph{Coherent amplification}, squeezing a levitated nanoparticle's motion by briefly lowering its trap frequency, resolves impulses below the \emph{standard quantum limit} (SQL) without squeezed light or back-action evasion, but so far only for known arrival times. For random events (e.g., dark-matter scattering), can it outperform continuous monitoring, and when?
+\end{tcolorbox}
+
+% ---------------------------------------------------------------- 1
+\section{State of the art}
+Rare-event searches~\cite{Tseng2025,Carney2023,Wang2024} detect impulses on continuously monitored levitated particles. Imprecision and back-action noise set the smallest detectable kick, ideally the SQL $\Delta P_c=\sqrt{\hbar m\Omega}$ (mass $m$, trap frequency $\Omega$): noise-inferred sensitivity is within $\approx3\times$ of it~\cite{Tseng2025}, and standard continuous monitoring cannot beat it~\cite{Ghosh2020,Lee2025}.
+
+The ETH Photonics Lab surpassed the SQL via coherent amplification~\cite{Skrabulis2026}: lowering the trap frequency from $\Omega$ (\emph{stiff}) to $\Omega'=\Omega/r$ (\emph{soft}) for half a slow oscillation squeezes and restores the momentum noise, while amplifying a midway kick $r$-fold before imperfect detection adds noise. The same lab detects single-atom kicks by continuous monitoring and expects coherent amplification to further enhance the sensitivity~\cite{Perdriat2026}.
+
+% ---------------------------------------------------------------- 2
+\section{The gap}
+For random arrivals, the procedure must repeat: an amplifying window $T_w=\pi/\Omega'=\pi r/\Omega$ followed by gain-free readout and re-cooling. Ref.~\cite{Marocco2026} called this \emph{duty cycle} an important consideration for unknown arrival times, without quantifying detection rates. Ref.~\cite{Schmerling2026} nearly halved the estimation variance by timing a monitored oscillator's squeezing to a known kick, whereas periodic squeezing worsened it. Continuous monitoring has no gaps; to my knowledge, nobody has quantitatively compared the two for random arrivals.
+
+% ---------------------------------------------------------------- 3
+\section{Preliminary result}
+\vspace{-0.6ex}
+\begin{minipage}[t]{0.53\linewidth}
+\vspace{0pt}\setlength{\parskip}{0.6ex}
+In an ideal model (ground state, perfect detection, no heating), a kick at time $t_k\in[0,T_w]$ is amplified by
+\[
+g(t_k)=\sqrt{r^2\sin^2(\pi t_k/T_w)+\cos^2(\pi t_k/T_w)}.
+\]
+For a signal spectrum $\dd N/\dd \Delta P\propto\Delta P^{-\alpha}$ ($\alpha=3$ for light-mediator dark matter), the gain lowers the smallest detectable impulse to $\Delta P_c/g$, multiplying the detected rate by $g^{\alpha-1}$. With a blind reset $T_d$ (conservative), squeezing beats continuous monitoring at $\Omega$ when
+\[
+\frac{T_d}{T_\Omega}<\frac{r}{2}\Bigl(\bigl\langle g^{\alpha-1}\bigr\rangle-1\Bigr),
+\qquad T_\Omega=\frac{2\pi}{\Omega},
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=0.95\linewidth, height=5.0cm,
+  xmin=1, xmax=5, ymin=0.1, ymax=60,
+  xlabel={squeezing factor $r$}, ylabel={max.\ reset time $T_d/T_\Omega$},
+  xlabel style={font=\small}, ylabel style={font=\small},
+  ticklabel style={font=\footnotesize},
+  xtick={1,2,3,4,5}, axis lines=left]
+  % regione realistica tra le due curve (disegnata per prima, sta sotto)
+  \addplot[fill=grey!15, draw=none, forget plot] coordinates {
+    (1.151,0.09367) (1.253,0.17815) (1.354,0.28190) (1.455,0.40649) (1.556,0.55346) (1.658,0.72439) (1.759,0.92082) (1.860,1.14432) (1.962,1.39644) (2.063,1.67874) (2.164,1.99278) (2.265,2.34012) (2.367,2.72232) (2.468,3.14094) (2.569,3.59753) (2.671,4.09365) (2.772,4.63087) (2.873,5.21074) (2.974,5.83481) (3.076,6.50465) (3.177,7.22181) (3.278,7.98786) (3.379,8.80435) (3.481,9.67284) (3.582,10.59489) (3.683,11.57206) (3.785,12.60590) (3.886,13.69798) (3.987,14.84985) (4.088,16.06307) (4.190,17.33920) (4.291,18.67980) (4.392,20.08643) (4.494,21.56064) (4.595,23.10399) (4.696,24.71804) (4.797,26.40436) (4.899,28.16449) (5.000,30.00000)
+    (5.000,4.0000) (4.884,3.7716) (4.768,3.5500) (4.652,3.3350) (4.537,3.1268) (4.421,2.9253) (4.305,2.7305) (4.189,2.5424) (4.073,2.3610) (3.957,2.1863) (3.841,2.0184) (3.726,1.8571) (3.610,1.7026) (3.494,1.5548) (3.378,1.4136) (3.262,1.2792) (3.146,1.1516) (3.030,1.0306) (2.914,0.9163) (2.799,0.8088) (2.683,0.7079) (2.567,0.6138) (2.451,0.5264) (2.335,0.4457) (2.219,0.3717) (2.103,0.3044) (1.988,0.2438) (1.872,0.1900) (1.756,0.1428) (1.640,0.1024)
+  };
+  \addplot[ink, very thick] coordinates {(1.151,0.09367) (1.253,0.17815) (1.354,0.28190) (1.455,0.40649) (1.556,0.55346) (1.658,0.72439) (1.759,0.92082) (1.860,1.14432) (1.962,1.39644) (2.063,1.67874) (2.164,1.99278) (2.265,2.34012) (2.367,2.72232) (2.468,3.14094) (2.569,3.59753) (2.671,4.09365) (2.772,4.63087) (2.873,5.21074) (2.974,5.83481) (3.076,6.50465) (3.177,7.22181) (3.278,7.98786) (3.379,8.80435) (3.481,9.67284) (3.582,10.59489) (3.683,11.57206) (3.785,12.60590) (3.886,13.69798) (3.987,14.84985) (4.088,16.06307) (4.190,17.33920) (4.291,18.67980) (4.392,20.08643) (4.494,21.56064) (4.595,23.10399) (4.696,24.71804) (4.797,26.40436) (4.899,28.16449) (5.000,30.00000)};
+  \addplot[grey!80, very thick] coordinates {(1.640,0.1024) (1.756,0.1428) (1.872,0.1900) (1.988,0.2438) (2.103,0.3044) (2.219,0.3717) (2.335,0.4457) (2.451,0.5264) (2.567,0.6138) (2.683,0.7079) (2.799,0.8088) (2.914,0.9163) (3.030,1.0306) (3.146,1.1516) (3.262,1.2792) (3.378,1.4136) (3.494,1.5548) (3.610,1.7026) (3.726,1.8571) (3.841,2.0184) (3.957,2.1863) (4.073,2.3610) (4.189,2.5424) (4.305,2.7305) (4.421,2.9253) (4.537,3.1268) (4.652,3.3350) (4.768,3.5500) (4.884,3.7716) (5.000,4.0000)};
+  \node[ink, font=\scriptsize, anchor=south east, align=right] at (axis cs:2.9,6) {vs.\ continuous\\in stiff trap};
+  \node[grey, font=\scriptsize, anchor=north west, align=left] at (axis cs:3.7,1.0) {vs.\ continuous\\in soft trap};
+  \addplot[accent, thin] coordinates {(3.464,0.1) (3.464,60)};
+  \addplot[accent, only marks, mark=*, mark size=1.8pt] coordinates {(3.464,9.53) (3.464,1.518)};
+  \node[accent, font=\scriptsize, anchor=north west, fill=grey!15, inner sep=1pt] at (axis cs:3.52,8.5) {9.5};
+  \node[accent, font=\scriptsize, anchor=south east, fill=grey!15, inner sep=1pt] at (axis cs:3.42,1.7) {1.5};
+\end{semilogyaxis}
+\end{tikzpicture}
+\captionof{figure}{Maximum blind reset time for squeezing advantage (ideal model,
+${\alpha=3}$); shaded: continuous monitoring between $\Omega/r$ and $\Omega$.}
+\end{minipage}
+\vspace{0.5em}
+
+where $\langle\cdot\rangle$ averages over $t_k$.
+For $r=\sqrt{12}$~\cite{Skrabulis2026} and $\alpha=3$, the inequality holds for resets under 9.5 trap periods; against continuous monitoring at $\Omega'$ ($\mathrm{SQL}(\Omega') = \mathrm{SQL}(\Omega) / \sqrt{r}$), the bound falls to $(r-1)^2/4\approx1.5$. Sustained weak confinement risks vibrational noise and particle loss~\cite{Skrabulis2026}, but coherent amplification needs it only $\approx\SI{33}{\micro\second}$ per window, so the relevant bound lies between 1.5 and 9.5 periods (Fig.~1).
+
+Ref.~\cite{Skrabulis2026} beat the SQL by only \SI{2.1}{dB}, due to thermal occupation ($\bar n\approx1.2$), detection efficiency ($\eta\approx0.14$) and recoil heating. Finite efficiency also degrades continuous monitoring, so the realistic comparison remains open.
+
+% ---------------------------------------------------------------- 4
+\section{Objectives and methods}
+\goal{O1}{} Model both protocols with Gaussian covariance dynamics using the parameters of~\cite{Skrabulis2026}, with a Kalman filter for continuous monitoring and a realistic, non-blind reset. Validate against measured noise~\cite{Skrabulis2026,Perdriat2026}.
+
+\goal{O2}{} Simulate random impulses ($\propto\Delta P^{-\alpha}$) and gas-collision background~\cite{Perdriat2026} in Python; build matched-filter~\cite{Perdriat2026} and likelihood-ratio~\cite{Tsang2012} detectors for unknown size and arrival time and compare detected rates at equal false-alarm rate per unit time.
+
+\goal{O3}{} Map where squeezing wins versus $r$, $\eta$, reset time, $\alpha$ and the softest stable continuous trap, including hybrid traps~\cite{Skrabulis2026}.
+
+% ---------------------------------------------------------------- 5
+\section{Timetable and risk}
+\begin{minipage}[c]{0.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1.05cm,y=0.42cm,font=\footnotesize]
+  \foreach \m in {1,...,6} \node[grey] at (\m-0.5,0.85) {M\m};
+  \foreach \lab/\a/\b/\row in {O1/0/1.5/0, O2/1.5/4/1, O3/4/5/2, Writing/4.5/6/3}{
+    \node[anchor=east] at (-0.1,-\row) {\lab};
+    \fill[ink!80] (\a+0.05,-\row-0.3) rectangle (\b-0.05,-\row+0.3);}
+  \foreach \x/\y in {1.5/0, 4/1, 5/2}
+    \fill[accent] (\x,-\y) ++(0,0.42) -- ++(0.13,-0.42) -- ++(-0.13,-0.42) -- ++(-0.13,0.42) -- cycle;
+  \draw[grey!50] (0,0.38) -- (6,0.38);
+  \node[accent, font=\scriptsize, anchor=west] at (1.65,0) {model};
+  \node[accent, font=\scriptsize, anchor=west] at (4.15,-1) {detectors};
+  \node[accent, font=\scriptsize, anchor=west] at (5.15,-2) {map};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+\small
+\textbf{Risk.} If squeezing loses, O3 still identifies the efficiency and reset time it would need.
+\end{minipage}
+
+% ---------------------------------------------------------------- references
+\vspace{0.6ex}
+{\color{ink}\rule{\linewidth}{0.4pt}}
+\begin{footnotesize}
+\renewcommand{\section}[2]{}
+\begin{multicols}{2}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\interlinepenalty=10000
+\bibitem{Tseng2025} Y.-H. Tseng, T.~W. Penny, B. Siegel, J. Wang, D.~C. Moore, \href{https://doi.org/10.1103/j76m-gcp1}{PRX Quantum \textbf{6}, 040367 (2025)}.
+\bibitem{Carney2023} D. Carney, K.~G. Leach, D.~C. Moore, \href{https://doi.org/10.1103/PRXQuantum.4.010315}{PRX Quantum \textbf{4}, 010315 (2023)}.
+\bibitem{Wang2024} J. Wang, T.~W. Penny, J. Recoaro, B. Siegel, Y.-H. Tseng, D.~C. Moore, \href{https://doi.org/10.1103/PhysRevLett.133.023602}{Phys.\ Rev.\ Lett.\ \textbf{133}, 023602 (2024)}.
+\bibitem{Ghosh2020} S. Ghosh, D. Carney, P. Shawhan, J.~M. Taylor, \href{https://doi.org/10.1103/PhysRevA.102.023525}{Phys.\ Rev.\ A \textbf{102}, 023525 (2020)}.
+\bibitem{Lee2025} T.-C. Lee, J.~L. Beckey, G. Marocco, D. Carney, \href{https://doi.org/10.1103/kcm9-bqs8}{Phys.\ Rev.\ Res. \textbf{7}, 033041 (2025)}.
+\bibitem{Skrabulis2026} M. Skrabulis, M. Colombano Sosa, N. Carlon Zambon, A. Militaru, M. Rossi, M. Frimmer, L. Novotny, \href{https://doi.org/10.1103/9wzm-3qyb}{Phys.\ Rev.\ Lett.\ \textbf{136}, 233604 (2026)}.
+\bibitem{Perdriat2026} M. Perdriat, M. Dziewiecki, J.-A. Agner, M. Rossi, F. Merkt, M. Frimmer, L. Novotny, \href{https://arxiv.org/abs/2608.17656}{arXiv:2608.17656} (2026).
+\bibitem{Marocco2026} G. Marocco, D.~C. Moore, D. Carney, \href{https://arxiv.org/abs/2601.22283}{arXiv:2601.22283} (2026).
+\bibitem{Schmerling2026} K. Schmerling, A. Kugi, A. Deutschmann-Olek, \href{https://arxiv.org/abs/2605.12155}{arXiv:2605.12155} (2026).
+\bibitem{Tsang2012} M. Tsang, \href{https://doi.org/10.1103/PhysRevLett.108.170502}{Phys.\ Rev.\ Lett.\ \textbf{108}, 170502 (2012)}.
+\end{thebibliography}
+\end{multicols}
+\end{footnotesize}
+
+\end{document}
